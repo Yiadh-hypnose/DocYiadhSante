@@ -362,3 +362,92 @@ input:focus, select:focus, textarea:focus { border-color: var(--teal-2); box-sha
 }
 .service-card h3 { color: var(--ink); font-weight: 600; }
 .hero-subtitle { margin-top: 26px; }
+
+/* =====================================================================
+   FINITIONS D'ANIMATION (principes d'Emil Kowalski : skills
+   « apple-design » et « review-animations », github.com/emilkowalski/skills)
+   - courbes ease-out fortes, durées courtes, pas de ease-in
+   - retour tactile immédiat à l'appui des boutons
+   - survols réservés à la souris (pas de faux survol au toucher)
+   - pas d'oscillation lente en boucle ni de grand fond qui bouge
+   - mouvement réduit = fondus doux, pas d'absence totale de retour
+   ===================================================================== */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Typographie : interlettrage selon la taille (serré en grand, neutre en petit) */
+body { letter-spacing: 0; font-optical-sizing: auto; }
+.hero h1 { letter-spacing: -0.035em; line-height: 1.04; }
+.section-title { letter-spacing: -0.025em; }
+.door h3, .rdv-band h2, .stat strong { letter-spacing: -0.02em; }
+.lead, .review blockquote, .service-card h3 { letter-spacing: -0.012em; }
+
+/* Retour à l'appui : instantané, sur tout élément cliquable */
+.btn, .card-link, .main-nav a, .menu-toggle { -webkit-tap-highlight-color: transparent; }
+.btn { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out); }
+.btn:active { transform: scale(0.97); transition-duration: 100ms; }
+.card-link:active { opacity: .6; }
+
+/* Survols : uniquement avec une souris, discrets */
+.service-card, .door { transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out); }
+.service-card:hover, .door:hover { transform: none; box-shadow: none; }
+.service-card:hover .service-icon, .door:hover .door-icon { transform: none; }
+.service-icon, .door-icon { transition: transform 300ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover { transform: translateY(-3px); }
+  .door:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(0,0,0,.10); }
+  .service-card:hover .service-icon, .door:hover .door-icon { transform: scale(1.06); }
+  .card-link:hover { text-decoration: underline; }
+}
+
+/* Fond d'accueil : lueurs fixes, plus de grandes formes qui bougent en boucle */
+.blob { animation: none; }
+.door-hyp::before { animation: none; }
+
+/* Entrée de l'accueil : courte, ease-out, cascade de 60 ms */
+.anim { opacity: 0; transform: translateY(12px); animation: rise 700ms var(--ease-out) forwards; }
+.hero .anim:nth-child(1) { animation-delay: 0ms; }
+.hero .anim:nth-child(2) { animation-delay: 60ms; }
+.hero .anim:nth-child(3) { animation-delay: 120ms; }
+.hero .anim:nth-child(4) { animation-delay: 180ms; }
+.hero .anim:nth-child(5) { animation-delay: 240ms; }
+
+/* Apparition au défilement : petite distance, jamais depuis zéro */
+.reveal { opacity: 0; transform: translateY(16px) scale(0.98); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal.visible:nth-child(2) { transition-delay: 60ms; }
+.reveal.visible:nth-child(3) { transition-delay: 120ms; }
+.reveal.visible:nth-child(4) { transition-delay: 180ms; }
+
+/* En-tête : matière translucide, bord doux au lieu d'un trait dur */
+.site-header { border-bottom: 0; box-shadow: 0 1px 0 rgba(0,0,0,.05); }
+
+/* Menu mobile : s'ouvre depuis le bouton, et se referme par le même chemin */
+@media (max-width: 860px) {
+  .main-nav { display: flex; opacity: 0; visibility: hidden; transform: translateY(-8px); transform-origin: top right;
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s linear 200ms;
+    background: rgba(255,255,255,.98); backdrop-filter: saturate(180%) blur(30px); -webkit-backdrop-filter: saturate(180%) blur(30px); box-shadow: 0 20px 40px rgba(0,0,0,.08); }
+  .main-nav.open { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s; }
+  .menu-toggle span { transition: transform 200ms var(--ease-out), opacity 150ms ease; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+
+/* Champs du formulaire : retour visuel immédiat */
+input, select, textarea { transition: border-color 150ms ease, box-shadow 150ms ease; }
+
+/* Accessibilité : mouvement réduit = fondus courts ; transparence réduite = surfaces pleines */
+@media (prefers-reduced-motion: reduce) {
+  .anim { transform: none; opacity: 0; animation: fadeOnly 200ms ease forwards; }
+  .reveal { transform: none; transition: opacity 200ms ease; }
+  .btn:active { transform: none; }
+  .door:hover, .service-card:hover { transform: none; }
+  .main-nav { transform: none; }
+}
+@keyframes fadeOnly { to { opacity: 1; } }
+@media (prefers-reduced-transparency: reduce) {
+  .site-header, .main-nav { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
