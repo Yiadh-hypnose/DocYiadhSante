@@ -70,7 +70,7 @@ if (counters.length && 'IntersectionObserver' in window && !reduce) {
       const dec = parseInt(el.dataset.decimals || '0', 10);
       const start = performance.now();
       const step = now => {
-        const t = Math.min((now - start) / 1400, 1);
+        const t = Math.min(Math.max((now - start) / 1400, 0), 1);
         const v = to * (1 - Math.pow(1 - t, 3));
         el.textContent = v.toFixed(dec).replace('.', ',');
         if (t < 1) requestAnimationFrame(step);
