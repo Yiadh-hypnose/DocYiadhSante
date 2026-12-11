@@ -451,3 +451,5 @@ input, select, textarea { transition: border-color 150ms ease, box-shadow 150ms 
 @media (prefers-reduced-transparency: reduce) {
   .site-header, .main-nav { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+.about-photo { background: #e9e9ee; box-shadow: 0 30px 60px rgba(0,0,0,.10); }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 35%; }
