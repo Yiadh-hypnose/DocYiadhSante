@@ -47,7 +47,7 @@ if (form && status) {
 }
 
 // Apparition douce des cartes au défilement
-const items = document.querySelectorAll('.service-card, .about, .contact');
+const items = document.querySelectorAll('.service-card, .about, .contact, .review');
 if ('IntersectionObserver' in window) {
   items.forEach(el => el.classList.add('reveal'));
   const io = new IntersectionObserver(entries => {
