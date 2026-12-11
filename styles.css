@@ -157,3 +157,299 @@ input:focus, select:focus, textarea:focus { border-color: var(--teal-2); }
 .center-link { text-align: center; margin-top: 36px; }
 .btn-outline { background: transparent; color: var(--teal); border-color: var(--teal); }
 .btn-outline:hover { background: var(--teal); color: var(--white); box-shadow: none; }
+
+/* ===== Accueil vivant ===== */
+.hero { padding-bottom: 130px; }
+.hero::after { display: none; }
+.hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .45; animation: float 18s ease-in-out infinite; }
+.b1 { width: 420px; height: 420px; background: #2a8c8a; top: -120px; right: -80px; }
+.b2 { width: 320px; height: 320px; background: var(--gold); opacity: .18; bottom: -60px; right: 22%; animation-delay: -6s; }
+.b3 { width: 260px; height: 260px; background: #6fb3a8; top: 30%; left: -100px; opacity: .25; animation-delay: -12s; }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -25px) scale(1.06); }
+  66% { transform: translate(-20px, 20px) scale(.96); }
+}
+.hero h1 em { font-style: italic; color: #f3d9a4; font-weight: 500; }
+.hero-wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 70px; fill: var(--white); }
+.anim { opacity: 0; transform: translateY(18px); animation: rise .8s ease forwards; }
+.hero .anim:nth-child(1) { animation-delay: .05s; }
+.hero .anim:nth-child(2) { animation-delay: .18s; }
+.hero .anim:nth-child(3) { animation-delay: .32s; }
+.hero .anim:nth-child(4) { animation-delay: .45s; }
+.hero .anim:nth-child(5) { animation-delay: .6s; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* ===== Chiffres clés ===== */
+.stats { position: relative; z-index: 2; margin-top: -70px; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--white); border-radius: var(--radius); box-shadow: 0 18px 40px rgba(15,61,74,.12); }
+.stat { padding: 26px 22px; text-align: center; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; }
+.stat strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.9rem; color: var(--teal); line-height: 1.1; }
+.stat span:not(.count) { display: block; font-size: .86rem; color: var(--ink-soft); margin-top: 6px; }
+#soins { padding-top: 80px; }
+
+/* ===== Deux portes d'entrée ===== */
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.door { border-radius: 20px; padding: 40px 36px; display: flex; flex-direction: column; align-items: flex-start; position: relative; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+.door:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(15,61,74,.16); }
+.door-med { background: var(--sage); }
+.door-hyp { background: linear-gradient(150deg, var(--teal) 0%, #24585f 100%); color: var(--white); }
+.door-hyp::before { content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; border: 30px solid rgba(255,255,255,.06); animation: pulse 6s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.door-icon { width: 58px; height: 58px; border-radius: 16px; background: var(--white); display: grid; place-items: center; margin-bottom: 22px; }
+.door-hyp .door-icon { background: rgba(255,255,255,.12); }
+.door-icon svg { width: 28px; height: 28px; fill: none; stroke: var(--teal-2); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.door-hyp .door-icon svg { stroke: #f3d9a4; }
+.door-label { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 600; color: var(--teal-2); }
+.door-hyp .door-label { color: var(--gold); }
+.door h3 { font-family: var(--serif); font-weight: 500; font-size: 1.7rem; margin: 6px 0 12px; color: var(--teal); }
+.door-hyp h3 { color: var(--white); }
+.door > p { color: var(--ink-soft); }
+.door-hyp > p { color: rgba(255,255,255,.85); }
+.door-list { list-style: none; margin: 18px 0 24px; display: grid; gap: 8px; }
+.door-list li { padding-left: 26px; position: relative; }
+.door-list li::before { content: ''; position: absolute; left: 0; top: .55em; width: 14px; height: 8px; border-left: 2px solid var(--teal-2); border-bottom: 2px solid var(--teal-2); transform: rotate(-45deg); }
+.door-hyp .door-list li::before { border-color: var(--gold); }
+.door-note { font-size: .88rem; font-style: italic; margin: -8px 0 22px; padding-left: 12px; border-left: 2px solid var(--gold); }
+.door .btn { margin-top: auto; }
+.btn-outline-light { background: transparent; color: var(--white); border-color: var(--gold); }
+.btn-outline-light:hover { background: var(--gold); color: var(--teal); }
+
+/* Icônes qui s'animent au survol */
+.service-card:hover .service-icon, .door:hover .door-icon { transform: rotate(-6deg) scale(1.08); }
+.service-icon, .door-icon { transition: transform .3s ease; }
+.services-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+/* Apparition en cascade */
+.reveal.visible:nth-child(2) { transition-delay: .1s; }
+.reveal.visible:nth-child(3) { transition-delay: .2s; }
+.reveal.visible:nth-child(4) { transition-delay: .3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .door-hyp::before { animation: none; }
+  .anim { opacity: 1; transform: none; animation: none; }
+}
+@media (max-width: 860px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .doors { grid-template-columns: 1fr; }
+  .door { padding: 32px 24px; }
+}
+
+/* =====================================================================
+   STYLE « APPLE » : typographie système, grands titres, beaucoup d'air,
+   surfaces gris très clair, coins arrondis, mouvements fluides.
+   ===================================================================== */
+:root {
+  --ink: #1d1d1f;
+  --ink-soft: #6e6e73;
+  --teal: #0b4f5c;
+  --teal-2: #0a7c86;
+  --sage: #f5f5f7;
+  --sand: #f5f5f7;
+  --gold: #0a7c86;
+  --line: #e5e5ea;
+  --radius: 22px;
+  --serif: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ease: cubic-bezier(.28, .11, .32, 1);
+}
+body { background: #fff; font-size: 17px; letter-spacing: -.01em; }
+
+/* Titres */
+.section-title, .lead, .door h3, .service-card h3, .rdv-band h2, .contact-form h3, .brand-text strong, .stat strong, .review blockquote, .site-footer strong {
+  font-family: var(--serif); font-weight: 600; letter-spacing: -.025em;
+}
+.section-title { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; color: var(--ink); line-height: 1.08; }
+.section-intro { font-size: 1.25rem; color: var(--ink-soft); margin-bottom: 56px; }
+.lead { color: var(--ink); font-size: 1.45rem; }
+.section { padding: 120px 0; }
+.section-alt { background: var(--sage); }
+
+/* Boutons : pilules bleu-vert, sans ombres lourdes */
+.btn { background: var(--teal-2); border-color: var(--teal-2); color: #fff; font-weight: 500; padding: 13px 26px; font-size: 1.02rem; }
+.btn:hover { background: #086a73; border-color: #086a73; transform: none; box-shadow: none; }
+.btn-ghost { background: transparent; color: var(--teal-2); border-color: transparent; }
+.btn-ghost:hover { background: transparent; color: #086a73; text-decoration: underline; }
+.btn-outline, .btn-outline-light { background: transparent; color: var(--teal-2); border-color: var(--teal-2); }
+.btn-outline:hover, .btn-outline-light:hover { background: var(--teal-2); color: #fff; }
+
+/* En-tête translucide */
+.site-header { background: rgba(255,255,255,.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,.06); }
+.header-inner { height: 60px; }
+.brand-mark { width: 36px; height: 36px; font-size: .85rem; background: var(--ink); font-family: var(--sans); font-weight: 600; }
+.main-nav a:not(.btn) { font-size: .88rem; color: var(--ink); opacity: .85; }
+.main-nav .btn-small { padding: 7px 16px; font-size: .85rem; }
+html { scroll-padding-top: 64px; }
+
+/* Accueil : clair, centré, très grand titre */
+.hero { background: radial-gradient(1200px 500px at 50% -10%, #e6f4f3 0%, #fff 60%); color: var(--ink); text-align: center; padding: 140px 0 170px; }
+.hero-inner { max-width: 900px; margin: 0 auto; }
+.blob { filter: blur(90px); }
+.b1 { background: #bfe6e2; opacity: .55; }
+.b2 { background: #d9ecff; opacity: .6; }
+.b3 { background: #e9f6f2; opacity: .7; }
+.eyebrow { color: var(--teal-2); letter-spacing: .02em; text-transform: none; font-size: 1.05rem; font-weight: 600; }
+.hero h1 { font-family: var(--serif); font-weight: 700; letter-spacing: -.035em; font-size: clamp(2.8rem, 7.5vw, 5.4rem); line-height: 1.04; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, #0a7c86, #3a9bd5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-subtitle { font-size: 1.35rem; color: var(--ink); font-weight: 500; opacity: 1; }
+.hero-text { font-size: 1.2rem; color: var(--ink-soft); opacity: 1; margin: 0 auto; }
+.hero-actions { justify-content: center; }
+.hero-wave { display: none; }
+
+/* Chiffres clés */
+.stats { margin-top: -90px; }
+.stats-grid { border-radius: 28px; box-shadow: 0 30px 60px rgba(0,0,0,.08); border: 1px solid rgba(0,0,0,.04); }
+.stat { border-color: var(--line); padding: 30px 20px; }
+.stat strong { font-size: 2.3rem; font-weight: 700; color: var(--ink); }
+
+/* Deux portes */
+.door { border-radius: 28px; padding: 48px 42px; }
+.door-med { background: var(--sage); }
+.door-hyp { background: #1d1d1f; }
+.door-hyp::before { border-color: rgba(255,255,255,.05); }
+.door h3 { font-size: 2rem; font-weight: 700; color: var(--ink); }
+.door-hyp h3 { color: #fff; }
+.door-label { letter-spacing: .02em; text-transform: none; font-size: .95rem; color: var(--teal-2); }
+.door-hyp .door-label { color: #6fd3cf; }
+.door-hyp .door-icon svg, .door-hyp .door-list li::before { stroke: #6fd3cf; border-color: #6fd3cf; }
+.door-note { border-left-color: #6fd3cf; }
+.door-hyp .btn-outline-light { color: #fff; border-color: rgba(255,255,255,.6); }
+.door-hyp .btn-outline-light:hover { background: #fff; color: var(--ink); }
+.door:hover { transform: scale(1.015); box-shadow: 0 30px 60px rgba(0,0,0,.12); }
+
+/* Cartes */
+.service-card { border: 0; background: var(--sage); border-radius: 28px; padding: 40px 34px; }
+.service-card:hover { transform: scale(1.02); box-shadow: none; }
+.service-icon, .door-icon { background: #fff; border-radius: 14px; }
+.test-box { background: #fff; border-radius: 16px; }
+.card-link { color: var(--teal-2); font-weight: 500; }
+.credentials li { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.about-photo { border-radius: 36px; background: linear-gradient(160deg, #fff, #e6f4f3); }
+.about-photo span { font-family: var(--serif); font-weight: 700; color: var(--ink); opacity: .15; }
+
+/* Avis */
+.review { background: var(--sage); border-radius: 28px; padding: 40px; }
+.review blockquote { color: var(--ink); font-weight: 500; font-size: 1.25rem; }
+.stars { color: #f5a623; }
+
+/* Bandeau RDV et formulaire */
+.rdv-band { background: #1d1d1f; padding: 80px 0; }
+.rdv-band h2 { font-size: 2.2rem; font-weight: 700; }
+.rdv-band .btn { background: #fff; color: var(--ink); border-color: #fff; }
+.contact-form { background: var(--sage); border-radius: 28px; }
+input, select, textarea { border-radius: 12px; border-color: #d2d2d7; }
+input:focus, select:focus, textarea:focus { border-color: var(--teal-2); box-shadow: 0 0 0 4px rgba(10,124,134,.15); outline: none; }
+.info-list dt { color: var(--ink); text-transform: none; letter-spacing: 0; font-size: .95rem; }
+.site-footer { background: var(--sage); color: var(--ink-soft); font-size: .8rem; }
+.site-footer strong { color: var(--ink); }
+.legal h2 { color: var(--ink); letter-spacing: 0; text-transform: none; font-size: .85rem; }
+.urgence { color: var(--ink); font-weight: 500; }
+.copyright { border-top-color: var(--line); opacity: 1; }
+
+/* Mouvements fluides au défilement */
+.reveal { transform: translateY(40px) scale(.98); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.anim { animation-duration: 1.1s; animation-timing-function: var(--ease); }
+
+@media (max-width: 860px) {
+  .section { padding: 84px 0; }
+  .hero { padding: 100px 0 150px; }
+  .door { padding: 34px 26px; }
+  .stat strong { font-size: 1.8rem; }
+}
+.service-card h3 { color: var(--ink); font-weight: 600; }
+.hero-subtitle { margin-top: 26px; }
+
+/* =====================================================================
+   FINITIONS D'ANIMATION (principes d'Emil Kowalski : skills
+   « apple-design » et « review-animations », github.com/emilkowalski/skills)
+   - courbes ease-out fortes, durées courtes, pas de ease-in
+   - retour tactile immédiat à l'appui des boutons
+   - survols réservés à la souris (pas de faux survol au toucher)
+   - pas d'oscillation lente en boucle ni de grand fond qui bouge
+   - mouvement réduit = fondus doux, pas d'absence totale de retour
+   ===================================================================== */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Typographie : interlettrage selon la taille (serré en grand, neutre en petit) */
+body { letter-spacing: 0; font-optical-sizing: auto; }
+.hero h1 { letter-spacing: -0.035em; line-height: 1.04; }
+.section-title { letter-spacing: -0.025em; }
+.door h3, .rdv-band h2, .stat strong { letter-spacing: -0.02em; }
+.lead, .review blockquote, .service-card h3 { letter-spacing: -0.012em; }
+
+/* Retour à l'appui : instantané, sur tout élément cliquable */
+.btn, .card-link, .main-nav a, .menu-toggle { -webkit-tap-highlight-color: transparent; }
+.btn { transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out); }
+.btn:active { transform: scale(0.97); transition-duration: 100ms; }
+.card-link:active { opacity: .6; }
+
+/* Survols : uniquement avec une souris, discrets */
+.service-card, .door { transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out); }
+.service-card:hover, .door:hover { transform: none; box-shadow: none; }
+.service-card:hover .service-icon, .door:hover .door-icon { transform: none; }
+.service-icon, .door-icon { transition: transform 300ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover { transform: translateY(-3px); }
+  .door:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(0,0,0,.10); }
+  .service-card:hover .service-icon, .door:hover .door-icon { transform: scale(1.06); }
+  .card-link:hover { text-decoration: underline; }
+}
+
+/* Fond d'accueil : lueurs fixes, plus de grandes formes qui bougent en boucle */
+.blob { animation: none; }
+.door-hyp::before { animation: none; }
+
+/* Entrée de l'accueil : courte, ease-out, cascade de 60 ms */
+.anim { opacity: 0; transform: translateY(12px); animation: rise 700ms var(--ease-out) forwards; }
+.hero .anim:nth-child(1) { animation-delay: 0ms; }
+.hero .anim:nth-child(2) { animation-delay: 60ms; }
+.hero .anim:nth-child(3) { animation-delay: 120ms; }
+.hero .anim:nth-child(4) { animation-delay: 180ms; }
+.hero .anim:nth-child(5) { animation-delay: 240ms; }
+
+/* Apparition au défilement : petite distance, jamais depuis zéro */
+.reveal { opacity: 0; transform: translateY(16px) scale(0.98); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal.visible:nth-child(2) { transition-delay: 60ms; }
+.reveal.visible:nth-child(3) { transition-delay: 120ms; }
+.reveal.visible:nth-child(4) { transition-delay: 180ms; }
+
+/* En-tête : matière translucide, bord doux au lieu d'un trait dur */
+.site-header { border-bottom: 0; box-shadow: 0 1px 0 rgba(0,0,0,.05); }
+
+/* Menu mobile : s'ouvre depuis le bouton, et se referme par le même chemin */
+@media (max-width: 860px) {
+  .main-nav { display: flex; opacity: 0; visibility: hidden; transform: translateY(-8px); transform-origin: top right;
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s linear 200ms;
+    background: rgba(255,255,255,.98); backdrop-filter: saturate(180%) blur(30px); -webkit-backdrop-filter: saturate(180%) blur(30px); box-shadow: 0 20px 40px rgba(0,0,0,.08); }
+  .main-nav.open { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 0s; }
+  .menu-toggle span { transition: transform 200ms var(--ease-out), opacity 150ms ease; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+
+/* Champs du formulaire : retour visuel immédiat */
+input, select, textarea { transition: border-color 150ms ease, box-shadow 150ms ease; }
+
+/* Accessibilité : mouvement réduit = fondus courts ; transparence réduite = surfaces pleines */
+@media (prefers-reduced-motion: reduce) {
+  .anim { transform: none; opacity: 0; animation: fadeOnly 200ms ease forwards; }
+  .reveal { transform: none; transition: opacity 200ms ease; }
+  .btn:active { transform: none; }
+  .door:hover, .service-card:hover { transform: none; }
+  .main-nav { transform: none; }
+}
+@keyframes fadeOnly { to { opacity: 1; } }
+@media (prefers-reduced-transparency: reduce) {
+  .site-header, .main-nav { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+.about-photo { background: #e9e9ee; box-shadow: 0 30px 60px rgba(0,0,0,.10); }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }

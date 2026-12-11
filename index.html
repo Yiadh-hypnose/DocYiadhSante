@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dr Yiadh Laafif | Médecin, Hypnothérapeute & Coach à La Marsa, Tunis</title>
+  <title>Dr Yiadh Laafif | Médecin généraliste & hypnothérapeute à La Marsa, Tunis</title>
   <meta name="description" content="Dr Yiadh Laafif, médecin diplômé de la Faculté de Médecine de Tunis, hypnothérapeute et coach à La Marsa. Consultations médicales, hypnothérapie, coaching et analyse des personnalités. Consultations en français et arabe. Rendez-vous en ligne sur med.tn ou au +216 98 324 876.">
   <meta name="theme-color" content="#0f3d4a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <!-- Données structurées pour Google (fiche médecin) -->
@@ -41,7 +41,6 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" }
     ],
     "availableLanguage": ["fr", "ar"],
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "39", "bestRating": "5" },
     "sameAs": ["https://www.med.tn/rendez-vous/dr-yiadh-laafif/204961", "https://maps.app.goo.gl/t6Eqigp2jhyx8TDE9"]
   }
   </script>
@@ -66,8 +65,9 @@
       </button>
 
       <nav id="menu" class="main-nav" aria-label="Menu principal">
+        <a href="#soins">Soins</a>
         <a href="#apropos">À propos</a>
-        <a href="#services">Services</a>
+        <a href="#services">Coaching</a>
         <a href="#avis">Avis</a>
         <a href="#contact">Contact</a>
         <a class="btn btn-small" href="https://www.med.tn/rendez-vous/dr-yiadh-laafif/204961" target="_blank" rel="noopener">Prendre rendez-vous</a>
@@ -79,84 +79,115 @@
 
     <!-- ACCUEIL -->
     <section id="accueil" class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      </div>
       <div class="container hero-inner">
-        <p class="eyebrow">Cabinet médical · La Marsa, Tunis</p>
-        <h1>Dr Yiadh Laafif</h1>
-        <p class="hero-subtitle">Médecin, Hypnothérapeute &amp; Coach en Entreprise</p>
-        <p class="hero-text">
-          Double expertise médicale et corporate.<br>
-          20 ans d'expérience à votre service pour transformer vos défis en leviers de croissance.
+        <p class="eyebrow anim">Cabinet médical · La Marsa, Tunis</p>
+        <h1 class="anim">Médecin généraliste,<br><em>j'accompagne aussi par l'hypnose.</em></h1>
+        <p class="hero-subtitle anim">Dr Yiadh Laafif · Médecin, Hypnothérapeute &amp; Coach</p>
+        <p class="hero-text anim">
+          Une consultation médicale complète et, lorsque c'est utile, un accompagnement par l'hypnothérapie,
+          en complément de la prise en charge médicale.
         </p>
-        <div class="hero-actions">
+        <div class="hero-actions anim">
           <a class="btn" href="https://www.med.tn/rendez-vous/dr-yiadh-laafif/204961" target="_blank" rel="noopener">
             Réserver en ligne sur med.tn
           </a>
           <a class="btn btn-ghost" href="tel:+21698324876">Appeler le +216 98 324 876</a>
         </div>
-        <p class="hero-note">Consultations en français et en arabe</p>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z"/></svg>
+    </section>
+
+    <!-- CHIFFRES CLÉS -->
+    <section class="stats" aria-label="En bref">
+      <div class="container"><div class="stats-grid">
+        <div class="stat"><strong><span class="count" data-to="20">20</span>+ ans</strong><span>d'expérience dans la santé</span></div>
+        <div class="stat"><strong><span class="count" data-to="4.9" data-decimals="1">4,9</span>/5</strong><span>sur Google</span></div>
+        <div class="stat"><strong>FR · AR</strong><span>consultations en français et en arabe</span></div>
+        <div class="stat"><strong>6 j/7</strong><span>du lundi au samedi</span></div>
+      </div></div>
+    </section>
+
+    <!-- DEUX PORTES D'ENTRÉE -->
+    <section id="soins" class="section">
+      <div class="container">
+        <h2 class="section-title center">Comment puis-je vous aider ?</h2>
+        <p class="section-intro">Deux façons de me consulter, un même regard médical.</p>
+
+        <div class="doors">
+          <article class="door door-med">
+            <div class="door-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>
+            </div>
+            <p class="door-label">Médecine générale</p>
+            <h3>Consultations médicales</h3>
+            <p>Consultations générales pour adultes. Approche globale et bienveillante. Bilan de santé complet et suivi personnalisé.</p>
+            <ul class="door-list">
+              <li>Bilan de santé complet</li>
+              <li>Suivi personnalisé</li>
+              <li>Approche globale du patient</li>
+            </ul>
+            <a class="btn" href="https://www.med.tn/rendez-vous/dr-yiadh-laafif/204961" target="_blank" rel="noopener">Prendre rendez-vous</a>
+          </article>
+
+          <article class="door door-hyp">
+            <div class="door-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <p class="door-label">En complément</p>
+            <h3>Hypnothérapie &amp; thérapies brèves</h3>
+            <p>Un accompagnement face au stress, à l'anxiété, aux phobies et aux addictions, avec des méthodes reconnues et adaptées à chaque personne.</p>
+            <ul class="door-list">
+              <li>Stress et anxiété</li>
+              <li>Phobies</li>
+              <li>Addictions</li>
+            </ul>
+            <p class="door-note">L'hypnose est proposée en complément de la prise en charge médicale, jamais à sa place.</p>
+            <a class="btn btn-outline-light" href="https://www.med.tn/rendez-vous/dr-yiadh-laafif/204961" target="_blank" rel="noopener">Prendre rendez-vous</a>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- À PROPOS -->
-    <section id="apropos" class="section">
+    <section id="apropos" class="section section-alt">
       <div class="container about">
-        <div class="about-photo" aria-hidden="true">
-          <!-- Pour mettre votre photo : ajoutez le fichier photo-yiadh.jpg et remplacez ce bloc par
-               <img src="/photo-yiadh.jpg" alt="Dr Yiadh Laafif" width="400" height="400"> -->
-          <span>YL</span>
+        <div class="about-photo">
+          <img src="photo-yiadh.jpg" alt="Portrait du Dr Yiadh Laafif" width="800" height="800" loading="lazy" decoding="async">
         </div>
 
         <div class="about-text">
           <h2 class="section-title">À propos</h2>
-          <p class="lead">20 ans au plus haut niveau du secteur de la santé m'ont appris que la performance passe par l'humain.</p>
+          <p class="lead">Médecin avant tout, je prends soin de chaque patient dans sa globalité, le corps comme l'esprit.</p>
           <p>
-            Diplômé de la Faculté de Médecine de Tunis et titulaire d'un MBA de l'UQAM,
-            j'ai dirigé pendant plus de 20 ans une filiale d'un groupe pharmaceutique international.
-            Cette expérience unique m'a permis de développer une compréhension fine des enjeux humains,
-            organisationnels et émotionnels au cœur du leadership et de la performance.
+            Diplômé de la Faculté de Médecine de Tunis, j'exerce la médecine générale à La Marsa
+            et propose l'hypnothérapie en complément de la prise en charge médicale.
           </p>
           <p>
-            Aujourd'hui, je mets cette double expertise, <strong>médicale et managériale</strong>,
-            au service des personnes et des organisations. J'accompagne individus et entreprises
-            à retrouver équilibre, sens et performance à travers une approche intégrative mêlant
-            médecine, hypnothérapie, psychothérapie, coaching et analyse des personnalités.
+            Un parcours dans le secteur de la santé, complété par un MBA de l'UQAM, m'a aussi appris
+            combien l'écoute et la dimension humaine comptent. Mon approche est intégrative :
+            médecine, hypnothérapie, psychothérapie, coaching et analyse des personnalités,
+            pour les personnes comme pour les organisations.
           </p>
           <ul class="credentials">
             <li>Faculté de Médecine de Tunis</li>
+            <li>Médecine générale</li>
+            <li>Hypnothérapie</li>
             <li>MBA UQAM</li>
-            <li>20+ ans d'expérience</li>
-            <li>Approche intégrative</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section id="services" class="section section-alt">
+    <!-- AUTRES ACCOMPAGNEMENTS -->
+    <section id="services" class="section">
       <div class="container">
-        <h2 class="section-title center">Services</h2>
-        <p class="section-intro">Pour les particuliers comme pour les organisations.</p>
+        <h2 class="section-title center">Aussi au cabinet</h2>
+        <p class="section-intro">Coaching et connaissance de soi, pour les particuliers comme pour les organisations.</p>
 
         <div class="services-grid">
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C.9 9.6 2.6 5.5 6.3 5.5c2 0 3.2 1.1 3.7 2 .5-.9 1.7-2 3.7-2 3.7 0 5.4 4.1 3.8 7-1.2 2-3.2 3.9-5.5 5.7"/><path d="M8 12h2l1.5-2.5L13 14l1.5-2H17"/></svg>
-            </div>
-            <h3>Consultations médicales</h3>
-            <p>Consultations générales pour adultes. Approche globale et bienveillante. Bilan de santé complet et suivi personnalisé.</p>
-            <a class="card-link" href="https://www.med.tn/rendez-vous/dr-yiadh-laafif/204961" target="_blank" rel="noopener">Prendre rendez-vous →</a>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg>
-            </div>
-            <h3>Hypnothérapie &amp; thérapies brèves</h3>
-            <p>Un accompagnement face au stress, à l'anxiété, aux phobies et aux addictions, avec des méthodes reconnues et adaptées à chaque personne.</p>
-            <a class="card-link" href="https://www.med.tn/rendez-vous/dr-yiadh-laafif/204961" target="_blank" rel="noopener">Prendre rendez-vous →</a>
-          </article>
-
           <article class="service-card">
             <div class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M4 20l5-6 4 3 7-9"/><path d="M15 8h5v5"/></svg>
@@ -188,7 +219,6 @@
             <p>Résolution de conflits, cohésion d'équipe, amélioration de la performance et bien-être au travail.</p>
             <a class="card-link" href="#contact">Contacter pour mon entreprise →</a>
           </article>
-
         </div>
       </div>
     </section>
@@ -197,7 +227,7 @@
     <section id="avis" class="section">
       <div class="container">
         <h2 class="section-title center">Avis sur Google</h2>
-        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <strong>4,9/5</strong> · 39 avis Google</p>
+        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <strong>4,9/5</strong> sur Google</p>
         <div class="reviews-grid">
           <figure class="review">
             <blockquote>«&nbsp;Médecin exceptionnel ! C’est de loin le meilleur docteur que j’ai consulté. Il ne se limite pas uniquement à la médecine, mais prend aussi en compte l’aspect psychologique, ce qui fait toute la différence.&nbsp;»</blockquote>

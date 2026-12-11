@@ -47,7 +47,7 @@ if (form && status) {
 }
 
 // Apparition douce des cartes au défilement
-const items = document.querySelectorAll('.service-card, .about, .contact, .review');
+const items = document.querySelectorAll('.service-card, .door, .stat, .about, .contact, .review');
 if ('IntersectionObserver' in window) {
   items.forEach(el => el.classList.add('reveal'));
   const io = new IntersectionObserver(entries => {
@@ -56,4 +56,28 @@ if ('IntersectionObserver' in window) {
     });
   }, { threshold: 0.1 });
   items.forEach(el => io.observe(el));
+}
+
+// Compteurs animés (20+ ans, 4,9/5)
+const counters = document.querySelectorAll('.count');
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (counters.length && 'IntersectionObserver' in window && !reduce) {
+  const co = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const to = parseFloat(el.dataset.to);
+      const dec = parseInt(el.dataset.decimals || '0', 10);
+      const start = performance.now();
+      const step = now => {
+        const t = Math.min((now - start) / 1400, 1);
+        const v = to * (1 - Math.pow(1 - t, 3));
+        el.textContent = v.toFixed(dec).replace('.', ',');
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      co.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  counters.forEach(el => co.observe(el));
 }
