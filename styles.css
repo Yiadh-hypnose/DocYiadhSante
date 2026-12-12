@@ -453,3 +453,11 @@ input, select, textarea { transition: border-color 150ms ease, box-shadow 150ms 
 }
 .about-photo { background: #e9e9ee; box-shadow: 0 30px 60px rgba(0,0,0,.10); }
 .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+
+/* Bandeau de chiffres : 3 éléments */
+.stats-grid { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) {
+  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+  .stat { padding: 22px 8px; border-bottom: 0 !important; border-right: 1px solid var(--line) !important; }
+  .stat:last-child { border-right: 0 !important; }
+}
